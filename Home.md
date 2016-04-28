@@ -2,18 +2,204 @@
 
 1、0 Linux基础
 
-2、有一定英语基础的同学(CET 400分，IELTS writing reading 达到4.5分)
+2、有一定英语基础的同学(CET 400分，IELTS writing reading 达到4.5分)  
 
 3、有好奇心，不抗拒折腾
 
 －－－－－－－－－
+需要准备的材料有：
 
+1、一张支持美元$的信用卡或者借记卡
+
+2、一台电脑
+
+3、流畅的网络
+
+4、一个人
+
+---------------
 本教程的VPS服务商以Vultr为例，系统为Centos 7 64位，python 2.7.8。最终效果为能够跑满用户的本地带宽，10M的网速表现为流程观看Youtube 1080P，无暂停。主要步骤为：
 
-1、注册Vultr，选择支付方式，选定套餐，部署VPS
+1、注册Vultr，选择支付方式，选定套餐5$每月，每月1000G的流量，部署VPS
 
 2、建立防火墙，设置非ROOT账户(一下简称A)，赋予sudo权限，禁止ROOT账户用密码，用凭证(SSH Key)登陆等措施。最终实现用SSH Key登陆A，必要时可用```sudo su```转到ROOT账户，确保自己vps的安全。
 
 3、在VPS和本地电脑上部署shadowsocks(用来科学上网)
 
 4、在VPS和本地电脑上部署Finaspeed(用来加速)
+
+－－－－－－－－－－－
+
+教程正式开始：
+
+注册、支付：
+
+1、点击[http://www.vultr.com/?ref=6892882](http://www.vultr.com/?ref=6892882)进入官网，点sign up 注册，优惠码：NGINX20 (20美元优惠码，时效1年，使用时，先remove预设的50$新账户优惠码，50$的不划算，只能用2个月，而20$可以用4个月)，支付方式选择[Palpay](https://paypal.com)(需要预存5$－250$，可以自己选择。选Paypal是可以避免信用卡盗刷，万一被盗刷，Paypal的赔付速度也是很快的)注册Paypal时选择买家(外币转换手续费不用你支付，由卖家支付)，绑定你的信用卡/借记卡，然后在Paypal上一步步支付就行。
+
+部署：
+
+2、支付完毕后，回到Vulrt的界面，点击右侧的＋号，deploy一个新的VPS(虚拟服务器)。名字自己取，IP选择日本，操作系统选择CentOS 7，套餐选5$一个月的。点生成，之后跳转到管理页面，当显示绿色的running时，该VPS就部署好了，然后你注册的邮箱可以看到VPS的IP，在VPS管理页面点那个眼睛，可以看到你的ROOT账户的密码。
+
+
+设置安全措施：
+3、WINdows 按win+R，打开CMD，OS X打开terminal，
+
+此是CMD_1或terminal_1
+```
+ssh root@IP_address
+#利用SSH登陆 ROOT账户，然后输入yes，输入密码，
+#当光标变成[ROOT@vultr ~]就说明当前你用ROOT账户登录VPS成功，
+#通过@vultr 前的字母来判定当前是哪个账户
+
+useradd A
+#建立非ROOT账户，A
+
+passwd A
+#为A设置密码，输入两次,此时ROOT账户和非ROOT账户都设置成功了，
+#在ROOT账户下可利用su A转到非ROOT账户
+
+echo -e "\nA ALL=(ALL) ALL\n" >> /etc/sudoers
+tail -3 /etc/sudoers
+#赋予A sudo 权限
+#在A账户下利用 sudo su 可以转到ROOT账户
+#利用control+D来推出账户
+
+yum install iptables-services
+#安装防火墙
+```
+
+4、WINdows 按win+R，打开CMD，OS X打开terminal，
+
+此是CMD_2或terminal_2，为A账户设置SSH Key
+```
+ssh-keygen -t rsa
+#在本地生成SSH Key 密钥
+
+Generating public/private rsa key pair.
+ 
+Enter file in which to save the key (/user/.ssh/id_rsa):
+#回车，路径默认为括号中的内容
+ 
+Created directory '/user/.ssh '
+ 
+Enter passphrase (empty for no passphrase):
+＃输入调用私钥时需要的密码
+ 
+Enter same passphrase again:
+#确认密码
+ 
+Your identification has been saved in /user/.ssh /id_rsa. #私钥 地址
+Your public key has been saved in /user/.ssh /id_rsa.pub. #公钥 地址
+The key fingerprint is:
+05:71:53:92:96:ba:53:20:55:15:7e:5d:59:85:32:e4 root@test
+The key's randomart image is:
++--[ RSA 2048]----+
+| o o ..      	|
+| . o oo.+ .  	|
+| o.+... =    	|
+| ...o        	|
+| o S         	|
+| .             | 
+|             	|
+|             	|
++-----------------+
+
+chmod 700 ~/.ssh
+#对~/.ssh设置700权限，这里不赘述权限相关的内容，有兴趣的同学可以自己查资料
+
+chmod 600 /user/.ssh /id_rsa 
+#对私钥赋予 600 的权限
+
+＃上传公钥(/user/.ssh /id_rsa.pub)到VPS
+
+brew install ssh-copy-id
+#安装ssh-copy-id工具
+
+ssh-copy-id -i /user/.ssh /id_rsa.pub  A@IP_address
+#把公钥 /user/.ssh /id_rsa.pub
+#上传到账户 A 中的 /home/A/.ssh/authorized_keys
+ 
+The authenticity of host 'XXXXXX (XXXXXXX)' can't be established.
+RSA key fingerprint is XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Are you sure you want to continue connecting (yes/no)? #输入yes
+
+Warning: Permanently added 'XXXXXXXX' (RSA) to the list of known hosts. user@XXXXXXXX's password:  Now try logging into the machine, with "ssh 'user@XXXXXX'", and check in: 
+~/.ssh/authorized_keys  to make sure we haven't added extra keys that you weren't expecting.
+```
+
+5、设置公钥权限
+```
+chmod 400 /home/A/.ssh/authorized_keys
+#将authorized_keys 的权限设置为对拥有者只读，其他用户没有任何权限
+ 
+chattr +i /home/A/.ssh/authorized_keys
+#保证 authorized_keys 的权限不会被改掉
+ 
+chattr +i /home/A/.ssh
+#设置 ~./ssh 的 immutable 位权限，
+#防止重命名 ~/.ssh ，然后新建新的 ~/.ssh 目录和 authorized_keys 文件 攥改密码
+```
+6、新建一个CMD或terminal，检验A是否能够用SSHKey登陆，因为SSH可重复登陆VPS，所以不用关闭原有的CMD terminal
+```
+ssh -i  /Users/.ssh/id_rsa  A@XXXXX
+#尝试登陆，若成功就关闭CMD
+```
+
+7、转回CMD_1或terminal_1
+```
+vi /etc/ssh/sshd_config
+#编辑 config 文件，按i编辑
+
+利用滚轮下翻，确保各条目所示的状态和教程对应(去掉注释#)
+RSAAuthentication      yes  #允许 RSA 认证
+PubkeyAuthentication   yes  #允许公钥认证
+PermitRootLogin        no  #禁止 ROOT 通过SSH登陆
+PermitEmptyPasswords no #禁止空密码登陆
+PasswordAuthentication  no  #禁止密码登陆
+ChallengeResponseAuthentication no # 禁止使用任何的密码登陆
+修改端口, 将 #Port 22 改为  Port XXXX #改掉默认端口
+
+按 esc 退出编辑，输入:wq  #保存并退出 sshd_config
+
+chkconfig iptables on #将 iptables 加入到系统服务，随系统启动而启动
+service iptables start #直接启动 iptables 服务
+
+iptables -A INPUT -p tcp --dport XXXX -j ACCEPT
+iptables -I OUTPUT -p tcp --sport XXXX -j ACCEPT
+#开放刚才改掉的端口，以免以后无法登陆A账户和ROOT账户
+
+service iptables save  #保存
+
+＃iptables命令示例
+#Iptables -D INPUT 5    #删除INPUT 中第五条规则
+#Iptables -I INPUT 6    #新建规则插入到INPUT中 为第6条
+
+
+service sshd restart
+##重启 SSH
+```
+8 、在本机设置 config 文件方便 SSH-Key 登陆，转回CMD_2或terminal_2
+```
+vi ~/.ssh/config  #在私钥所在的.ssh 文件夹内新建一个 config 文件
+ 
+按 i 编辑，复制以下内容
+Host          vps                       #这个名字随意，感觉像调用函数
+HostName      IP_address                #IP 地址，即VPS的域名
+Port          XXXXX                     #服务器端开放的 ssh 端口，第 7 步中改的端口
+User          A                         #登录的用户名
+IdentityFile  ~/.ssh/ id_rsa            #使用的密钥文件密钥文件，本地私钥地址
+
+按 esc 退出编辑，输入:wq 退出并保存。
+
+ssh vps
+#输入ssh vps来验证能否登陆A
+```
+9、
+```
+
+
+```
+
+
+
+
