@@ -42,7 +42,8 @@
 
 
 设置安全措施：
-3、WINdows 按win+R，打开CMD，OS X打开terminal，
+
+3、windows 按win+R，打开CMD，OS X打开terminal，
 
 此是CMD_1或terminal_1
 ```
@@ -194,12 +195,159 @@ IdentityFile  ~/.ssh/ id_rsa            #使用的密钥文件密钥文件，本
 ssh vps
 #输入ssh vps来验证能否登陆A
 ```
-9、
+9、设置fail2ban，防止暴力破解
 ```
+sudo su 
+＃输密码，转回ROOT
 
+rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
+yum install fail2ban
+#安装fail2ban
+
+cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+#复制配置文件
+
+vi /etc/fail2ban/jail.local
+#按i编辑配置文件
+
+保持默认
+[DEFAULT]
+
+# "ignoreip" can be an IP address, a CIDR mask or a DNS host. Fail2ban will not
+# ban a host which matches an address in this list. Several addresses can be
+# defined using space separator.
+ignoreip = 127.0.0.1
+
+# "bantime" is the number of seconds that a host is banned.
+bantime  = 3600
+
+# A host is banned if it has generated "maxretry" during the last "findtime"
+# seconds.
+findtime  = 600
+
+# "maxretry" is the number of failures before a host get banned.
+maxretry = 3
+
+##把dest=root改成dest=XXXX，因为刚才把端口22改成了XXXX
+
+[ssh-iptables]
+
+enabled  = true
+filter   = sshd
+action   = iptables[name=SSH, port=ssh, protocol=tcp]
+           sendmail-whois[name=SSH, dest=root, sender=fail2ban@example.com]
+logpath  = /var/log/secure
+maxretry = 5
+
+按 esc 退出编辑，:wq  #保存并退出
+
+sudo service fail2ban restart
+#重启 fail2ban
+```
+10、VPS端安装Shadowsocks
+```
+yum install python-setuptools && easy_install pip
+yum install libevent
+yum install python-devel
+pip install gevent
+yum install openssl-devel
+yum install swig
+pip install M2Crypto
+pip install shadowsocks
+
+vi /etc/shadowsocks.json  
+#按i编辑 
+
+{
+    "server":"0.0.0.0",
+    "server_port”:XXX,#自定义
+    "local_address":"127.0.0.1",
+    "local_port":"1080",
+    "password":"自定义",   #自定义
+    "timeout":300,
+    "method":"aes-256-cfb",
+    "fast_open": false
+}
+# ESC退出  :wq保存
+
+sudo ssserver -c /etc/shadowsocks.json  -d start --user A 
+＃用ssuser这个用户来运行ss
+
+echo 'ssserver -c /etc/shadowsocks.json -d start' >> /etc/rc.local 
+＃开机启动
+
+iptables -I INPUT -p tcp --dport XXXX -j ACCEPT
+#开放SS中的端口
+```
+11、安装电脑端的SS
+
+OS X ShadowsocksX: 2.6.3.dmg
+
+[https://github-cloud.s3.amazonaws.com/releases/7338354/873bb5f0-1d9c-11e5-99b0-092c95a759b3.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAISTNZFOVBIJMK3TQ%2F20160428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20160428T152120Z&X-Amz-Expires=300&X-Amz-Signature=42669ee7917691180fd7685206795d7c60c36a4257bad341a4a97553ee56bbb7&X-Amz-SignedHeaders=host&actor_id=16444568&response-content-disposition=attachment%3B%20filename%3DShadowsocksX-2.6.3.dmg&response-content-type=application%2Foctet-stream](https://github-cloud.s3.amazonaws.com/releases/7338354/873bb5f0-1d9c-11e5-99b0-092c95a759b3.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAISTNZFOVBIJMK3TQ%2F20160428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20160428T152120Z&X-Amz-Expires=300&X-Amz-Signature=42669ee7917691180fd7685206795d7c60c36a4257bad341a4a97553ee56bbb7&X-Amz-SignedHeaders=host&actor_id=16444568&response-content-disposition=attachment%3B%20filename%3DShadowsocksX-2.6.3.dmg&response-content-type=application%2Foctet-stream)
+
+Windows 7 or above: 2.5.6.zip
+[ https://github-cloud.s3.amazonaws.com/releases/7600409/0ab4f47c-4643-11e5-89c9-c1b4d6d00267.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAISTNZFOVBIJMK3TQ%2F20160428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20160428T152230Z&X-Amz-Expires=300&X-Amz-Signature=bd0ec9db0c6d7fffc71ada9b418d321338716fc897f8b9e5c4efca450df74f45&X-Amz-SignedHeaders=host&actor_id=16444568&response-content-disposition=attachment%3B%20filename%3DShadowsocks-win-2.5.6.zip&response-content-type=application%2Foctet-stream]( https://github-cloud.s3.amazonaws.com/releases/7600409/0ab4f47c-4643-11e5-89c9-c1b4d6d00267.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAISTNZFOVBIJMK3TQ%2F20160428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20160428T152230Z&X-Amz-Expires=300&X-Amz-Signature=bd0ec9db0c6d7fffc71ada9b418d321338716fc897f8b9e5c4efca450df74f45&X-Amz-SignedHeaders=host&actor_id=16444568&response-content-disposition=attachment%3B%20filename%3DShadowsocks-win-2.5.6.zip&response-content-type=application%2Foctet-stream)
+
+@ Windows8.1/Windows7/Windows 10下视频教程  
+
+链接:[http://pan.baidu.com/s/1dDkwJwX](http://pan.baidu.com/s/1dDkwJwX)  密码: y4ej
+     
+@ Mac OSX下使用教程
+
+链接:[http://pan.baidu.com/s/1eQ7vBgA](http://pan.baidu.com/s/1eQ7vBgA)  密码: mfet
+
+
+12、VPS端安装FS
+```
+rm -f install_fs.sh
+wget  http://fs.d1sm.net/finalspeed/install_fs.sh
+chmod +x install_fs.sh
+./install_fs.sh 2>&1 | tee install.log
+#一键安装
+
+tail -f /fs/server.log
+#查看日志，如果有success字样则表示成功安装
+
+chmod +x /etc/rc.local
+#设置开机启动
+
+vi /etc/rc.local
+#按i编辑，加入一条 sh /fs/start.sh
+
+crontab -e
+#每天晚上3点自动重启，加入0 3 * * *  sh /fs/restart.sh
+
+sh /fs/restart.sh; tail -f /fs/server.log
+#重新启动
 
 ```
+13、电脑端安装FS
 
+[http://www.ip4a.com/t/513.html](http://www.ip4a.com/t/513.html)
+
+
+一些常用的命令
+```
+ifconfig eth0
+#查阅vps的ip
+
+ssserver -c /etc/shadowsocks.json  -d restart; tail  -f -n 20 /var/log/shadowsocks.log
+#重启SS+查看最后20行
+
+pip show shadowsocks
+#查看当前版本
+
+sh /fs/restart.sh; tail -f -n 20 /fs/server.log
+#重启＋查看日志最后20行
+
+Iptables -D INPUT X #删除INPUT 
+Iptables -I INPUT X  #新建规则插入到第六6条
+iptables -A INPUT -p all -j REJECT
+
+sudo ssserver -c /etc/shadowsocks.json  -d stop #停止SS 
+
+sudo vi /var/log/shadowsocks.log #从第一行开始查看log
+```
 
 
 
