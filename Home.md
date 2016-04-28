@@ -345,8 +345,6 @@ Iptables -I INPUT X  #新建规则插入到第六6条
 iptables -A INPUT -p all -j REJECT
 
 sudo ssserver -c /etc/shadowsocks.json  -d stop #停止SS 
-
-sudo vi /var/log/shadowsocks.log #从第一行开始查看log
 ```
 
 
