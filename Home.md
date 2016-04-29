@@ -32,20 +32,20 @@
 
 教程正式开始：
 
-注册、支付：
+**注册、支付：**
 
 1、点击[http://www.vultr.com/?ref=6892882](http://www.vultr.com/?ref=6892882)进入官网，点sign up 注册，优惠码：NGINX20 (20美元优惠码，时效1年，使用时，先remove预设的50$新账户优惠码，50$的不划算，只能用2个月，而20$可以用4个月)，支付方式选择[Palpay](https://paypal.com)(需要预存5$－250$，可以自己选择。选Paypal是可以避免信用卡盗刷，万一被盗刷，Paypal的赔付速度也是很快的)注册Paypal时选择买家(外币转换手续费不用你支付，由卖家支付)，绑定你的信用卡/借记卡，然后在Paypal上一步步支付就行。
 
-部署：
+**部署：**
 
 2、支付完毕后，回到Vulrt的界面，点击右侧的＋号，deploy一个新的VPS(虚拟服务器)。名字自己取，IP选择日本，操作系统选择CentOS 7，套餐选5$一个月的。点生成，之后跳转到管理页面，当显示绿色的running时，该VPS就部署好了，然后你注册的邮箱可以看到VPS的IP，在VPS管理页面点那个眼睛，可以看到你的ROOT账户的密码。
 
 
 设置安全措施：
 
-3、windows 按win+R，打开CMD，OS X打开terminal，
+**3、windows 按win+R，打开CMD，OS X打开terminal，**
 
-此是CMD_1或terminal_1
+**此是CMD_1或terminal_1**
 ```
 ssh root@IP_address
 #利用SSH登陆 ROOT账户，然后输入yes，输入密码，
@@ -69,9 +69,9 @@ yum install iptables-services
 #安装防火墙
 ```
 
-4、WINdows 按win+R，打开CMD，OS X打开terminal，
+**4、WINdows 按win+R，打开CMD，OS X打开terminal，**
 
-此是CMD_2或terminal_2，为A账户设置SSH Key
+**此是CMD_2或terminal_2，为A账户设置SSH Key**
 ```
 ssh-keygen -t rsa
 #在本地生成SSH Key 密钥
@@ -128,7 +128,7 @@ Warning: Permanently added 'XXXXXXXX' (RSA) to the list of known hosts. user@XXX
 ~/.ssh/authorized_keys  to make sure we haven't added extra keys that you weren't expecting.
 ```
 
-5、设置公钥权限
+**5、设置公钥权限**
 ```
 chmod 400 /home/A/.ssh/authorized_keys
 #将authorized_keys 的权限设置为对拥有者只读，其他用户没有任何权限
@@ -140,13 +140,13 @@ chattr +i /home/A/.ssh
 #设置 ~./ssh 的 immutable 位权限，
 #防止重命名 ~/.ssh ，然后新建新的 ~/.ssh 目录和 authorized_keys 文件 攥改密码
 ```
-6、新建一个CMD或terminal，检验A是否能够用SSHKey登陆，因为SSH可重复登陆VPS，所以不用关闭原有的CMD terminal
+**6、新建一个CMD或terminal，检验A是否能够用SSHKey登陆，因为SSH可重复登陆VPS，所以不用关闭原有的CMD terminal**
 ```
 ssh -i  /Users/.ssh/id_rsa  A@XXXXX
 #尝试登陆，若成功就关闭CMD
 ```
 
-7、转回CMD_1或terminal_1
+**7、转回CMD_1或terminal_1**
 ```
 vi /etc/ssh/sshd_config
 #编辑 config 文件，按i编辑
@@ -179,7 +179,7 @@ service iptables save  #保存
 service sshd restart
 ##重启 SSH
 ```
-8 、在本机设置 config 文件方便 SSH-Key 登陆，转回CMD_2或terminal_2
+**8 、在本机设置 config 文件方便 SSH-Key 登陆，转回CMD_2或terminal_2**
 ```
 vi ~/.ssh/config  #在私钥所在的.ssh 文件夹内新建一个 config 文件
  
@@ -195,7 +195,7 @@ IdentityFile  ~/.ssh/ id_rsa            #使用的密钥文件密钥文件，本
 ssh vps
 #输入ssh vps来验证能否登陆A
 ```
-9、设置fail2ban，防止暴力破解
+**9、设置fail2ban，防止暴力破解**
 ```
 sudo su 
 ＃输密码，转回ROOT
@@ -244,7 +244,7 @@ maxretry = 5
 sudo service fail2ban restart
 #重启 fail2ban
 ```
-10、VPS端安装Shadowsocks
+**10、VPS端安装Shadowsocks**
 ```
 yum install python-setuptools && easy_install pip
 yum install libevent
@@ -279,7 +279,7 @@ echo 'ssserver -c /etc/shadowsocks.json -d start' >> /etc/rc.local
 iptables -I INPUT -p tcp --dport XXXX -j ACCEPT
 #开放SS中的端口
 ```
-11、安装电脑端的SS
+**11、安装电脑端的SS**
 
 OS X ShadowsocksX: 2.6.3.dmg
 
@@ -297,7 +297,7 @@ Windows 7 or above: 2.5.6.zip
 链接:[http://pan.baidu.com/s/1eQ7vBgA](http://pan.baidu.com/s/1eQ7vBgA)  密码: mfet
 
 
-12、VPS端安装FS
+**12、VPS端安装FS**
 ```
 rm -f install_fs.sh
 wget  http://fs.d1sm.net/finalspeed/install_fs.sh
@@ -321,12 +321,12 @@ sh /fs/restart.sh; tail -f /fs/server.log
 #重新启动
 
 ```
-13、电脑端安装FS
+**13、电脑端安装FS**
 
 [http://www.ip4a.com/t/513.html](http://www.ip4a.com/t/513.html)
 
 
-一些常用的命令
+**一些常用的命令**
 ```
 ifconfig eth0
 #查阅vps的ip
@@ -347,5 +347,47 @@ iptables -A INPUT -p all -j REJECT
 sudo ssserver -c /etc/shadowsocks.json  -d stop #停止SS 
 ```
 
+**Telegram 下载**
+```
+win
+
+https://updates.tdesktop.com/tsetup/tportable.0.9.44.zip
+
+OS X
+
+https://updates.tdesktop.com/tmac/tsetup.0.9.44.dmg
+
+Linux 64
+
+https://updates.tdesktop.com/tlinux/tsetup.0.9.42.tar.xz
+
+Linux 32
+
+https://updates.tdesktop.com/tlinux32/tsetup32.0.9.42.tar.xz
+
+Chrome 扩展 
+
+https://chrome.google.com/webstore/detail/telegram/clhhggbfdinjmjhajaheehoeibfljjno
+
+安卓  (Goolge play apk)
+
+https://apps.evozi.com/apk-downloader/?id=org.telegram.messenger
+
+firefox
+
+https://marketplace.firefox.com/app/telegram/
+
+WP 
+
+https://www.microsoft.com/zh-cn/store/apps/telegram-messenger/9wzdncrdzhs0
+
+IOS 
+
+https://itunes.apple.com/app/telegram-messenger/id686449807
+```
 
 
+**Telegram频道**
+```
+https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ
+```
