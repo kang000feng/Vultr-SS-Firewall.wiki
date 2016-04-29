@@ -1,3 +1,5 @@
+**欢迎转载，请附上链接  https://github.com/ugukkylbklaom/Vultr-SS-Firewall/wiki/**
+---
 本超速科学上网教程适用范围：
 
 1、0 Linux基础
@@ -366,6 +368,7 @@ Linux 32
 [https://updates.tdesktop.com/tlinux32/tsetup32.0.9.42.tar.xz](https://updates.tdesktop.com/tlinux32/tsetup32.0.9.42.tar.xz)
 
 Chrome 扩展 
+
 [ https://chrome.google.com/webstore/detail/telegram/clhhggbfdinjmjhajaheehoeibfljjno]( https://chrome.google.com/webstore/detail/telegram/clhhggbfdinjmjhajaheehoeibfljjno)
 
 安卓  (Goolge play apk)
@@ -373,9 +376,11 @@ Chrome 扩展
 [https://apps.evozi.com/apk-downloader/?id=org.telegram.messenger](https://apps.evozi.com/apk-downloader/?id=org.telegram.messenger)
 
 firefox
+
 [ https://marketplace.firefox.com/app/telegram/]( https://marketplace.firefox.com/app/telegram/)
 
 WP 
+
 [ https://www.microsoft.com/zh-cn/store/apps/telegram-messenger/9wzdncrdzhs0]( https://www.microsoft.com/zh-cn/store/apps/telegram-messenger/9wzdncrdzhs0)
 
 IOS 
