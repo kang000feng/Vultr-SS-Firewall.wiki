@@ -329,6 +329,33 @@ sh /fs/restart.sh; tail -f /fs/server.log
 
 [http://www.ip4a.com/t/513.html](http://www.ip4a.com/t/513.html)
 
+**14、流量统计**
+```
+yum install git 
+#安装git
+
+yum install bc
+#安装计算器
+
+git clone https://github.com/hellofwy/ss-bash
+#安装ss-bash
+
+ssserver -c /etc/shadowsocks.json  -d stop
+#先把SS停止运行
+
+sudo ss-bash/ssadmin.sh add port password  limits
+#例如sudo ss-bash/ssadmin.sh add 8388 123456 10G
+#表示8388端口的密码是123456，流量限制10G
+#只有ssmlt.json在此文件中的用户才能正常使用SS
+
+sudo ss-bash/ssadmin.sh start
+#启动
+
+sudo ss-bash/ssadmin.sh help
+#具体用法见此命令
+
+```
+
 
 **一些常用的命令**
 ```
