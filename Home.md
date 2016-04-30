@@ -1,5 +1,5 @@
 **欢迎转载，请附上链接**
-** https://shrib.com/see/4rdJRQDWq9DncWDuBkZAfeRRursFLz1GhUPzkTLRTO5vl8gmi5?v=md**
+**https://shrib.com/see/4rdJRQDWq9DncWDuBkZAfeRRursFLz1GhUPzkTLRTO5vl8gmi5?v=md**
 **https://github.com/ugukkylbklaom/Vultr-SS-Firewall/wiki**
 ---
 本超速科学上网教程适用范围：(如嫌麻烦，可直接下拉到底，加群购买)
