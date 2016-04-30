@@ -356,6 +356,11 @@ sudo ss-bash/ssadmin.sh start
 sudo ss-bash/ssadmin.sh help
 #具体用法见此命令
 
+##设置开机启动  vi /etc/rc.local  按i进入insert编辑
+##可以看到有刚才让SS开机启动的命令，你可以在它前面加#注释掉
+##加一句 sudo ss-bash/ssadmin.sh start  让ss-bash开机启动
+##按ESC  :wq 退出并保存
+
 ```
 
 
