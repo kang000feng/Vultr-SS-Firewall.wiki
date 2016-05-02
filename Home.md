@@ -387,25 +387,28 @@ sudo ssserver -c /etc/shadowsocks.json  -d stop #停止SS
 ---
 **Telegram 下载**
 
-Chrome 扩展 
-
-[https://chrome.google.com/webstore/detail/telegram/clhhggbfdinjmjhajaheehoeibfljjno](https://chrome.google.com/webstore/detail/telegram/clhhggbfdinjmjhajaheehoeibfljjno)
 
 安卓  (Goolge play apk)
 
 [https://apps.evozi.com/apk-downloader/?id=org.telegram.messenger](https://apps.evozi.com/apk-downloader/?id=org.telegram.messenger)
 
-firefox
+http://i.imgur.com/5iK7f6J.png
 
-[ https://marketplace.firefox.com/app/telegram/](https://marketplace.firefox.com/app/telegram/)
+IOS 
+
+[https://itunes.apple.com/app/telegram-messenger/id686449807](https://itunes.apple.com/app/telegram-messenger/id686449807)
 
 WP 
 
 [https://www.microsoft.com/zh-cn/store/apps/telegram-messenger/9wzdncrdzhs0](https://www.microsoft.com/zh-cn/store/apps/telegram-messenger/9wzdncrdzhs0)
 
-IOS 
+Chrome 扩展 
 
-[https://itunes.apple.com/app/telegram-messenger/id686449807](https://itunes.apple.com/app/telegram-messenger/id686449807)
+[https://chrome.google.com/webstore/detail/telegram/clhhggbfdinjmjhajaheehoeibfljjno](https://chrome.google.com/webstore/detail/telegram/clhhggbfdinjmjhajaheehoeibfljjno)
+
+firefox
+
+[ https://marketplace.firefox.com/app/telegram/](https://marketplace.firefox.com/app/telegram/)
 
 win
 
