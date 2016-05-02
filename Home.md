@@ -1,6 +1,7 @@
 **欢迎转载，请附上链接**
 
 **https://github.com/ugukkylbklaom/Vultr-SS-Firewall/wiki**
+
 ---
 本超速科学上网教程适用范围：(如嫌麻烦，可直接下拉到底，加群购买)
 
@@ -434,3 +435,4 @@ Linux 32
 **Telegram频道(购买专用)**
 
 [https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ](https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ)
+
