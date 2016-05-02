@@ -392,15 +392,19 @@ sudo ssserver -c /etc/shadowsocks.json  -d stop #停止SS
 
 [https://apps.evozi.com/apk-downloader/?id=org.telegram.messenger](https://apps.evozi.com/apk-downloader/?id=org.telegram.messenger)
 
-http://i.imgur.com/5iK7f6J.png
+![](http://i.imgur.com/5iK7f6J.png)
 
 IOS 
 
 [https://itunes.apple.com/app/telegram-messenger/id686449807](https://itunes.apple.com/app/telegram-messenger/id686449807)
 
+![](http://i.imgur.com/EVZ9DtS.png)
+
 WP 
 
 [https://www.microsoft.com/zh-cn/store/apps/telegram-messenger/9wzdncrdzhs0](https://www.microsoft.com/zh-cn/store/apps/telegram-messenger/9wzdncrdzhs0)
+
+![](http://i.imgur.com/HgMOvcI.png)
 
 Chrome 扩展 
 
