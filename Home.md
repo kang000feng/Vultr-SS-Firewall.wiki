@@ -407,12 +407,6 @@ IOS
 
 [https://itunes.apple.com/app/telegram-messenger/id686449807](https://itunes.apple.com/app/telegram-messenger/id686449807)
 
-
-
-**Telegram频道(购买专用)**
-
-[https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ](https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ)
-
 win
 
 [https://updates.tdesktop.com/tsetup/tportable.0.9.44.zip](https://updates.tdesktop.com/tsetup/tportable.0.9.44.zip)
@@ -428,3 +422,8 @@ Linux 64
 Linux 32
 
 [https://updates.tdesktop.com/tlinux32/tsetup32.0.9.42.tar.xz](https://updates.tdesktop.com/tlinux32/tsetup32.0.9.42.tar.xz)
+---
+
+**Telegram频道(购买专用)**
+
+[https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ](https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ)
