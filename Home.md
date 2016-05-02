@@ -430,6 +430,7 @@ Linux 64
 Linux 32
 
 [https://updates.tdesktop.com/tlinux32/tsetup32.0.9.42.tar.xz](https://updates.tdesktop.com/tlinux32/tsetup32.0.9.42.tar.xz)
+
 ---
 
 **Telegram频道(购买专用)**
