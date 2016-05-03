@@ -444,7 +444,7 @@ Linux 32
 
 ---
 
-**Telegram频道(购买专用，进channel留下自己的邮箱)**
+**Telegram频道(购买专用，进channel请保持在线，并留下自己的邮箱)**
 
 [https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ](https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ)
 
