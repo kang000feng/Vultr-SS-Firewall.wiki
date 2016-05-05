@@ -2,6 +2,8 @@
 
 **https://github.com/ugukkylbklaom/Vultr-SS-Firewall/wiki**
 
+**如有不清楚或出现错误，请在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 留言，记得附上错误的相关信息**
+
 ---
 本超速科学上网教程适用范围：(如嫌麻烦，可直接下拉到底，加群购买)
 
