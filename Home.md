@@ -5,7 +5,7 @@
 **如有不清楚或出现错误，请在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 留言，记得附上错误的相关信息**
 
 ---
-本超速科学上网教程适用范围：(**如嫌麻烦，可直接下拉到底，加群购买，或者在请在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 留下邮箱**)
+本超速科学上网教程适用范围：(**如嫌麻烦，可直接下拉到底，加群购买，或者在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 内留下邮箱**)
 
 1、0 Linux基础
 
