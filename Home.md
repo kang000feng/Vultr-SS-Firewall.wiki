@@ -5,7 +5,17 @@
 **如有不清楚或出现错误，请在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 留言，记得附上错误的相关信息**
 
 ---
-本超速科学上网教程0障碍：(**如嫌麻烦，可直接下拉到底，加群购买，或者在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 内留下邮箱**)
+本超速科学上网教程：
+
+1. 就是可以科学上网
+
+1. 上网速度满速
+
+1. 服务器端安全性高
+
+1. 0障碍
+
+**如嫌麻烦，可直接下拉到底，加群购买，或者在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 内留下邮箱**
 ---
 需要准备的材料有：
 
