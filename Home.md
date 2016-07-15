@@ -47,11 +47,11 @@
 
 然后打客服电话， [https://www.paypal.com/selfhelp/contact/call](https://www.paypal.com/selfhelp/contact/call) 输入自己的动态识别码，跟连线客服表达自己是新账户，希望申请 10$的代金券，向他询问能否直接打到自己的账户余额，一般都会同意，等10分钟就到Paypal账上了，这样就没有使用时间限制了。
 
-**注册Vultr(有20$的代金券)**
+**注册Vultr(有20$的代金券*2)**
 
 点击[http://www.vultr.com/?ref=6892882](http://www.vultr.com/?ref=6892882)或者[http://www.vultr.com/?ref=6917132-3B](http://www.vultr.com/?ref=6917132-3B) 进入官网，点sign up 注册(通过第二个链接注册可得20$现金抵用，配合20$优惠码，总共40$)，优惠码：NGINX20 (20美元优惠码，时效1年，使用时，先remove预设的50$新账户优惠码，50$的不划算，只能用2个月，而20$可以用4个月)，支付方式选择[Palpay](https://paypal.com)(需要预存5$－250$，直接预存Paypal的10$新手奖励）。
 
-**这样一共就有免费的30$/50$(通过第二个链接注册)，可以用6个月**
+**这样一共就有免费的30$/50$(通过第二个链接注册)，可以用6 or 10个月**
 
 **部署：**
 
