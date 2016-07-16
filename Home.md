@@ -278,7 +278,7 @@ vi /etc/shadowsocks.json
 
 {
     "server":"0.0.0.0",
-    "server_port”:XXX,#自定义
+    "server_port":XXX,#自定义
     "local_address":"127.0.0.1",
     "local_port":"1080",
     "password":"自定义",   #自定义
@@ -296,6 +296,9 @@ echo 'ssserver -c /etc/shadowsocks.json -d start' >> /etc/rc.local
 
 iptables -I INPUT -p tcp --dport XXXX -j ACCEPT
 #开放SS中的端口
+
+service iptables save
+#保存iptables的更改
 ```
 **11、安装电脑端的SS**
 
