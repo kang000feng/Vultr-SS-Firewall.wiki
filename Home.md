@@ -1,8 +1,8 @@
 **欢迎转载，请附上链接**
 
-**https://github.com/ugukkylbklaom/Vultr-SS-Firewall/wiki**
+ 
 
-**如有不清楚或出现错误，请在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 留言，记得附上错误的相关信息**
+**如有不清楚或出现错误，请 留言，记得附上错误的相关信息**
 
 ---
 本超速科学上网教程：
@@ -15,8 +15,7 @@
 
 1. 0障碍
 
-**如嫌麻烦，可直接下拉到底，加群购买，或者在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 内留下邮箱**
----
+
 需要准备的材料有：
 
 1、一张支持美元$的信用卡或普通信用卡或者普通带银联标识的借记卡
@@ -49,7 +48,7 @@
 
 **注册Vultr(有20$的代金券*2)**
 
-点击[http://www.vultr.com/?ref=6892882](http://www.vultr.com/?ref=6892882)或者[http://www.vultr.com/?ref=6917132-3B](http://www.vultr.com/?ref=6917132-3B) 进入官网，点sign up 注册(通过第二个链接注册可得20$现金抵用，配合20$优惠码，总共40$)，优惠码：NGINX20 (20美元优惠码，时效1年，使用时，先remove预设的50$新账户优惠码，50$的不划算，只能用2个月，而20$可以用4个月)，支付方式选择[Palpay](https://paypal.com)(需要预存5$－250$，直接预存Paypal的10$新手奖励）。
+点击 [ http://www.vultr.com/?ref=6920741-3B ]( http://www.vultr.com/?ref=6920741-3B )或者 [ http://www.vultr.com/?ref=6920738 ]( http://www.vultr.com/?ref=6920738 ) 进入官网，点sign up 注册(通过第二个链接注册可得20$现金抵用，配合20$优惠码，总共40$)，优惠码：NGINX20 (20美元优惠码，时效1年，使用时，先remove预设的50$新账户优惠码，50$的不划算，只能用2个月，而20$可以用4个月)，支付方式选择[Palpay](https://paypal.com)(需要预存10$－250$，直接预存Paypal的10$新手奖励）。
 
 **这样一共就有免费的30$/50$(通过第二个链接注册)，可以用6 or 10个月**
 
@@ -450,9 +449,4 @@ Linux 32
 
 [https://updates.tdesktop.com/tlinux32/tsetup32.0.9.42.tar.xz](https://updates.tdesktop.com/tlinux32/tsetup32.0.9.42.tar.xz)
 
----
-
-**Telegram频道(购买专用，进channel请保持在线，并留下自己的邮箱)**
-
-[https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ](https://telegram.me/joinchat/CDkqaD6scQORLZR7eTgAYQ)
 
