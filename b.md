@@ -4,9 +4,9 @@ KEYWORDS/关键字：翻墙 Shadowsocks SS Vultr VPN VPS Fail2ban iptables ssh M
 
 欢迎转载，请附上链接
 
-https://github.com/ugukkylbklaom/Vultr-SS-Firewall/wiki
+https://github.com/kang000feng/Vultr-SS-Firewall/wiki
 
-如有不清楚或出现错误，请在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 留言，记得附上错误的相关信息
+如有不清楚或出现错误，请在https://github.com/kang000feng/Vultr-SS-Firewall/issues 留言，记得附上错误的相关信息
 
 本超速科学上网教程可以：
 
@@ -18,7 +18,7 @@ https://github.com/ugukkylbklaom/Vultr-SS-Firewall/wiki
 
 支持手机，电脑等各种终端
 
-如嫌麻烦，可直接下拉到底，加群购买，或者在https://github.com/ugukkylbklaom/Vultr-SS-Firewall/issues 内留下邮箱
+如嫌麻烦，可直接下拉到底，加群购买，或者在https://github.com/kang000feng/Vultr-SS-Firewall/issues 内留下邮箱
 
 需要准备的材料有：
 
@@ -46,21 +46,17 @@ https://github.com/ugukkylbklaom/Vultr-SS-Firewall/wiki
 
 绑定完信用卡之后，打客服电话， https://www.paypal.com/selfhelp/contact/call 输入自己的动态识别码。接通之后问先客服一些的问题，比如外币消费的币种是什么？外币转换的费用怎么计算？用信用卡的话什么时候记账？用paypal却信用卡被盗刷了怎么办？等等。越详细越专业越好，同时客服会看你的账户状态，有没有什么违规，新用户一般是ok的。你要问的问题都问清楚了后，直接问他，为了客户体验，本人能不能申请一个10$的红包，谢谢。(态度要好，礼貌用语要用足)，如果她同意了，向他询问能否直接打到自己的账户余额，一般都会同意，等10分钟就到Paypal账上了，这样就没有使用时间限制了。
 
-注册Vultr(有20$的优惠券 或者 20$的现金)
+注册Vultr(有50$的优惠券 或者 50$的现金)
 
 点击
 
-http://www.vultr.com/?ref=6917132-3B 暑期优惠链接(可得20$抵用现金)，推荐
-
-OR
-
-http://www.vultr.com/?ref=6892882 普通推广链接，优惠码：NGINX20 (20美元优惠码，时效1年，使用时，先remove预设的50$新账户优惠码，50$的不划算，只能用2个月，而20$可以用12个月)
+http://www.vultr.com/?ref=6920741-3B  
 
 进入官网，点sign up 注册
 
-支付方式选择Palpay(需要预存5$－250$，直接预存Paypal的10$新手奖励）。
+支付方式选择Palpay(需要预存10$ ）。
 
-这样一共就有免费的30$，可以用6个月
+这样一共就有免费的60$，可以用12个月
 
 部署：
 
